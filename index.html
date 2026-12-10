@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191919">
+  <meta name="description" content="Bogurobica, robot roboczy bgml.ai. Poznaj trzyosiową maszynę z wymiennymi głowicami i wypróbuj malowanie na zdjęciu oraz układanie płytek w symulacji.">
+  <title>Bogurobica — robot roboczy | bgml.ai</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonty/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="paleta.css">
+  <link rel="stylesheet" href="strona.css?v=stopka-bgml">
+  <script src="strona.js?v=pakiet1440" defer></script>
+  <link rel="stylesheet" href="podwozie/podwozie.css?v=k909">
+  <script src="podwozie/podwozie.js?v=osie-k909" defer></script>
+</head>
+<body id="gora">
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="kierunki/bogurobica-synthwave-plasko.html" aria-label="Powiększ logotyp Bogurobica"><img src="kierunki/bogurobica-synthwave-jasne.svg" width="1600" height="184" alt="Bogurobica"></a>
+      <nav aria-label="Na stronie"><a href="#podwozie">Podwozie</a><a href="#funkcje">Funkcje</a><a href="#jak-dziala">Konstrukcja</a><a href="#projekty">Projekty</a></nav>
+    </div>
+  </header>
+  <main id="tresc">
+    <section class="cover" aria-labelledby="nazwa">
+      <figure class="cover-image">
+        <div class="scene">
+          <img class="scene-photo" src="robot-podstawa-80x30.webp?v=k909" alt="Stanowisko przy ścianie. Dwa maszty stoją na równoległych belkach z wysuniętymi stopami. Wiadro i niski magazyn płytek stoją na posadzce." width="2178" height="924" fetchpriority="high">
+          <button class="hotspot" type="button" data-detail="glowica" aria-label="Powiększ głowicę na wózku" title="Powiększ głowicę"><span aria-hidden="true">+</span></button>
+          <button class="hotspot hotspot-wheel" type="button" data-detail="podstawa" aria-label="Powiększ koło i rozłożoną podporę" title="Koło i rozłożona podpora"><span aria-hidden="true">+</span></button>
+        </div>
+      </figure>
+      <div class="cover-inner wrap">
+        <div class="cover-copy">
+          <h1 id="nazwa">Robot <br>roboczy<span aria-hidden="true">.</span></h1>
+          <p>Składana, trzyosiowa maszyna CNC z wymiennymi głowicami. Zadanie opiszesz głosem. Pole malowania wskażesz palcem na zdjęciu albo markerami na ścianie.</p>
+          <a class="primary" href="#podwozie">Zobacz podwozie w ruchu <i class="arrow" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+    <div class="photo-caption"><div class="wrap">
+      <span>Model stanowiska · koncepcja</span>
+      <button type="button" data-detail="maszyna">Powiększ ramę <span aria-hidden="true">↗</span></button>
+    </div></div>
+
+<section class="wrap chapter bog-chassis" id="podwozie" aria-labelledby="podwozie-title">
+  <div class="bc-heading">
+    <h2 id="podwozie-title">Podwozie w ruchu</h2>
+    <p>Model ruchu Bogurobicy. Wybierz ustawienie, żeby zobaczyć, kiedy ciężar spoczywa na kołach, a kiedy przejmują go stopki.</p>
+  </div>
+  <div class="bc-console">
+    <div class="bc-switch" aria-label="Tryb podwozia" role="group">
+      <button type="button" data-bc-mode="drive" aria-pressed="true" aria-controls="bc-diagram">Przejazd</button>
+      <button type="button" data-bc-mode="work" aria-pressed="false" aria-controls="bc-diagram">Praca</button>
+      <button type="button" data-bc-mode="tow" aria-pressed="false" aria-controls="bc-diagram">Transport</button>
+    </div>
+    <figure class="bc-figure" id="bc-diagram">
+      <div class="bc-stage">
+        <svg class="bc-svg" viewBox="-5 -28 890 544" role="img" aria-labelledby="bc-title bc-desc" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="bc-contact" data-bc-contact></div>
+      </div>
+      <figcaption class="bc-caption">
+        <div aria-live="polite" aria-atomic="true">
+          <strong data-bc-caption>Przejazd wzdłuż ściany</strong>
+          <p data-bc-detail>Głowica zjeżdża nisko. Przy uniesionych stopkach rama przemieszcza się na czterech kołach do kolejnego pola.</p>
+        </div>
+        <button type="button" class="bc-play" data-bc-play aria-label="Wstrzymaj animację">Pauza</button>
+      </figcaption>
+    </figure>
+
+      <div class="bc-stills">
+        <figure><img src="podwozie/przejazd.svg" alt="Rama na czterech kołach przejeżdża między polami na ścianie." loading="lazy"><figcaption>Przejazd na czterech kołach z podniesionymi stopkami.</figcaption></figure>
+        <figure><img src="podwozie/praca.svg" alt="Rama rozstawiona na czterech stopach, koła odciążone." loading="lazy"><figcaption>Praca na czterech stopach wysuniętych poza koła.</figcaption></figure>
+        <figure><img src="podwozie/transport.svg?v=osie-k909" alt="Dłoń na wysuniętym uchwycie spiętej ramy, która toczy się na dwóch kołach." loading="lazy"><figcaption>Złożony pakiet toczy się na dwóch kołach podczas ciągnięcia za uchwyt.</figcaption></figure>
+      </div>
+
+  </div>
+  <details class="wheel-choice" id="dobor-kol">
+    <summary>Jakie koła wybraliśmy do prototypu?</summary>
+    <div class="wheel-choice-body">
+      <div><h3>Kenda K909 Grey</h3><p>Cztery szare opony pneumatyczne w rozmiarze 200 × 50 mm. Średnica około 20 cm ułatwia przejazd przez łączenia posadzki. Powietrze w oponie łagodzi wstrząsy. Przy pracy na ścianie koła są odciążone.</p><a href="https://www.allterraintyres.co.uk/Technical%20Information/Mobility%20%26%20Wheelchair%20Grey%20Non%20Marking%20Tyres.pdf#page=1">Katalog opony · pozycja 156538</a></div>
+      <div><h3>AndyMark am-3934</h3><p>Aluminiowa piasta ma sześciokątne gniazdo 12,7 mm. Na dwóch kołach obrót z przekładni przechodzi przez dopasowaną półoś prosto na obręcz. Druga para obraca się swobodnie w łożyskach i służy również do ciągnięcia.</p><a href="https://andymark.com/products/8-in-hd-pneumatic-wheel-hub-assembly-0-5-in-hex-bore">Rysunek piasty u producenta</a></div>
+    </div>
+    <p class="wheel-validation">Przyczepność na zapylonej posadzce, stateczność rozstawionej maszyny i siłę na uchwycie sprawdzimy na prototypie pod obciążeniem.</p>
+  </details>
+</section>
+
+    <section class="packing wrap chapter" id="transport" aria-labelledby="transport-title">
+      <div class="pack-copy"><h2 id="transport-title">Po złożeniu jeden pakiet</h2>
+        <p>Odcinki masztów i poprzeczka układają się wzdłuż podstawy. Klamry mają spiąć je razem z głowicą, ekranem i przewodami.</p>
+        <dl class="pack-parts">
+          <div><dt>Koła do transportu</dt><dd>Dwa swobodne koła przekładasz do poprzecznych gniazd na jednym końcu pakietu. Koła napędowe zostają przy ramie.</dd></div>
+          <div><dt>Ciągnięcie</dt><dd>Na drugim końcu wysuwasz rączkę. Unosisz ją, aż pakiet oprze się na dwóch kołach, i ciągniesz wzdłuż prowadnic.</dd></div>
+          <div><dt>Podnoszenie</dt><dd>Drugi uchwyt ma wypaść nad środkiem ciężkości, żeby pakiet nie przechylał się w dłoni. Masę i wygodę noszenia sprawdzimy na prototypie z całym osprzętem.</dd></div>
+        </dl>
+        <a class="inline-link" href="?tryb=transport#podwozie">Obejrzyj transport za uchwyt <i class="arrow" aria-hidden="true"></i></a>
+      </div>
+      <figure class="pack-image"><button type="button" data-detail="transport" aria-label="Powiększ złożoną Bogurobicę"><img src="transport-k909-uchwyt.webp?v=1440" loading="lazy" alt="Widok od strony dwóch kół opartych o posadzkę. Naprzeciwko wysunięto rączkę, a koła napędowe są spięte wyżej przy ramie." width="1440" height="1080"><span aria-hidden="true">↗</span></button>
+        <figcaption>Model transportowy. Pakiet opiera się na dwóch swobodnych kołach. Para napędowa jest uniesiona po stronie rączki.</figcaption></figure>
+    </section>
+    <section class="wrap functions chapter" id="funkcje" aria-labelledby="funkcje-title">
+      <div class="chapter-intro">
+        <h2 id="funkcje-title">Funkcje</h2>
+        <p>W dwóch symulacjach możesz prześledzić pracę głowicy, od wyboru pola na ścianie po osadzenie płytki.</p>
+      </div>
+      <div class="jobs">
+        <article class="job paint">
+          <a class="job-image" href="malowanie-na-zdjeciu/index.html#markery" aria-label="Zobacz pole malowania wyznaczone czterema markerami">
+            <img src="malowanie-markery.webp" width="1040" height="693" loading="lazy" alt="Cztery markery przyklejone na zewnątrz narożników pola. Czerwone pasy pokazują trasę głowicy między nimi.">
+          </a>
+          <h3>Malowanie ścian</h3>
+          <p>Obrysuj powierzchnię palcem na zdjęciu w telefonie. Możesz też wyznaczyć ją bezpośrednio na ścianie, przyczepiając cztery markery tuż za narożnikami pola. Wypróbuj oba sposoby w symulacji.</p>
+          <div class="paint-links"><a class="inline-link" href="malowanie-na-zdjeciu/index.html">Obrys palcem <i class="arrow" aria-hidden="true"></i></a><a class="inline-link" href="malowanie-na-zdjeciu/index.html#markery">Pole z markerów <i class="arrow" aria-hidden="true"></i></a></div>
+        </article>
+        <article class="job tile" id="pokaz">
+          <a class="job-image" href="cykl.html" aria-label="Obejrzyj symulację układania płytek"><img src="plytka-i-klej.webp" width="1448" height="1086" loading="lazy" alt="Wizualizacja detalu. Przyssawka na licu płytki, pod jej krawędzią widoczne równoległe bruzdy w kleju."></a>
+          <h3>Układanie płytek</h3>
+          <p>Listwa rozprowadza klej. Przyssawka na tym samym wózku przenosi płytkę i dociska ją do zaprawy.</p>
+          <a class="inline-link" href="cykl.html">Obejrzyj cykl układania <i class="arrow" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="construction" id="jak-dziala" aria-labelledby="konstrukcja-title">
+      <div class="wrap section-split">
+        <figure class="equipment">
+          <div class="equipment-view">
+            <img class="equipment-photo" loading="lazy" src="robot-podstawa-80x30.webp?v=k909" width="2178" height="924" alt="Wyposażenie ramy. Kamera przy głowicy, zdejmowany ekran oraz większe ogumione koła na dolnych podporach.">
+            <button type="button" class="part-pin pin-carriage" data-detail="glowica" title="Głowica i kamera" aria-label="Obejrzyj głowicę i kamerę">+</button>
+            <button type="button" class="part-pin pin-screen" data-detail="panel" title="Panel sterowania" aria-label="Obejrzyj panel sterowania">+</button>
+            <button type="button" class="part-pin pin-box" data-detail="podstawa" title="Koło i składana podpora" aria-label="Obejrzyj koło i składaną podporę">+</button>
+          </div>
+          <figcaption class="equipment-index" aria-label="Powiększenia wyposażenia">
+            <button type="button" data-detail="glowica">Głowica i kamera</button><button type="button" data-detail="panel">Panel</button><button type="button" data-detail="podstawa">Koło i podpora</button>
+          </figcaption>
+        </figure>
+        <div class="mechanism-copy">
+          <h2 id="konstrukcja-title">Jedna rama.<br>Trzy osie.</h2>
+          <p>Wózek jedzie w poprzek ramy, a poprzeczka podnosi go na wybraną wysokość. Trzeci ruch dosuwa narzędzie do powierzchni.</p>
+          <dl class="specs">
+            <div><dt>Przejazd w pionie</dt><dd>docelowo ok. 3 m</dd></div>
+            <div><dt>Chwyt płytki</dt><dd>przyssawka z eżektorem</dd></div>
+            <div><dt>Rama</dt><dd>dzielone maszty aluminiowe</dd></div>
+            <div><dt>Podłużnice podstawy</dt><dd><a href="#przekroj-podpory">80 × 30 × 2 mm</a></dd></div>
+          </dl>
+          <h3 class="move-heading">Przejazd wzdłuż ściany</h3>
+          <p>Po ukończeniu pola głowica ma się cofnąć i obniżyć. Rama przenosi ciężar na cztery koła i jedzie do sąsiedniego pola. Po zatrzymaniu znów opiera się na stopkach. Kamera ma pomóc podjąć pracę od właściwej krawędzi.</p>
+          <p class="move-copy"><a class="inline-link" href="#podwozie">Zobacz zmianę stanowiska <i class="arrow" aria-hidden="true"></i></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap chapter inside" aria-labelledby="praca-title">
+      <h2 id="praca-title">Jak ma pracować <br>Bogurobica?</h2>
+      <div class="questions">
+        <details id="przekroj-podpory"><summary>Jaki przekrój ma mieć podstawa?</summary><div>
+          <p>Do prototypu wybraliśmy zamknięty profil aluminiowy o wysokości 80 mm i szerokości 30 mm. Wysoka ścianka usztywnia belkę przy nacisku masztu. Rozstaw stopek można zwiększyć, wysuwając z obu końców węższe belki.</p>
+          <img src="przekroj-podpory.svg" width="640" height="360" loading="lazy" alt="Wspólny przekrój podłużnicy 80 × 30 × 2 mm i wysuwki 70 × 20 × 2 mm, pokazany w jednej skali." style="width:min(100%,36rem);height:auto;margin:1rem 0">
+          <p>Sam profil zewnętrzny waży około 1,14 kg na metr. Przy mocowaniu koła i stopki przewidujemy miejscowe wzmocnienia. Udźwig całej podstawy zależy również od długości wysuwu, jego blokady i docisku narzędzia do ściany. <a href="https://www.bikar.com/fileadmin/Unterlagen_BIKAR/Unterlagen_BIKAR_deu/Lieferprogramm_Aluminium.pdf#page=33">Katalog przekrojów BIKAR</a></p></div></details>
+        <details id="widzenie"><summary>Jak robot odnajdzie wskazane granice na ścianie?</summary><div>
+          <p>Gdy rysujesz palcem, wybierasz granice na zdjęciu. Żeby przenieść obrys na rzeczywistą ścianę, robot musi znać jej skalę i swoje położenie względem niej. W drugim trybie granice wskazujesz już na ścianie. Kamera ma odczytać wewnętrzne narożniki czterech markerów i wyznaczyć między nimi pole. Po zmianie stanowiska maszyna musi ponownie ustalić położenie głowicy względem tej samej ściany.</p>
+          <p>Polecenie „pomaluj tutaj” ma wywołać podgląd zadania. Pomiar głębokości, który pozwoli korygować odstęp narzędzia na nierównej ścianie, to kolejny etap projektu.</p></div></details>
+        <details><summary>Czym robot ma nakładać farbę?</summary><div>
+          <p>Wybór głowicy jest otwarty. Rozważamy natrysk, wałek z ciągłym podawaniem farby i płaski aplikator z dopływem od tyłu. Każdy z tych wariantów pozwala pracować bez powrotów do kuwety. Fizyczna próba z farbą jest dopiero przed nami.</p>
+          <a class="inline-link" href="podglad-malowania/index.html">Planowanie według wymiarów ściany</a></div></details>
+        <details id="ustawienia"><summary>Jak zmienia się chwyt przy ścianie i posadzce?</summary><div>
+          <p>Płytki leżą płasko. W koncepcji ściennej tacka przechyla pojedynczą płytkę przed pobraniem. Nad posadzką przyssawka podnosi płytkę od góry i opuszcza ją prosto na klej. Eżektor wytwarza dla przyssawki podciśnienie ze sprężonego powietrza.</p>
+          <p>Listwa klejowa i przyssawka mają osobny dosuw, więc między kolejnymi płytkami obie pozostają na wózku. Sposób przestawienia całej ramy do pracy poziomej jest jeszcze w projekcie.</p>
+          <a class="inline-link" href="cykl.html#podloga">Zobacz ruch nad posadzką <i class="arrow" aria-hidden="true"></i></a></div></details>
+        <details id="rodzina"><summary>Do czego jeszcze posłużą wymienne głowice?</summary><div>
+          <p>W warsztacie planujemy szlifowanie wskazanego obszaru, cięcie płyt według wykroju i odtwarzanie widocznego kształtu przedmiotu ze zdjęć z podanym wymiarem.</p>
+          <p>Odmiana ogrodnicza ma siać, podlewać i fotografować pojedyncze rośliny. Osobną odmianę rolniczą rozważamy do upraw na większej powierzchni.</p></div></details>
+      </div>
+    </section>
+
+    <section class="library" id="projekty" aria-labelledby="projekty-title"><div class="wrap chapter">
+      <div class="chapter-intro"><h2 id="projekty-title">Katalog Offgrit</h2><p>Otwarte projekty do wycięcia na obrabiarce CNC. Każdy zestaw zawiera wykroje do samodzielnego wykonania.</p></div>
+      <div class="kits">
+        <a class="kit" href="/katalog/gospodarstwo/paczki/growgrid-34bb7121f.zip" download aria-label="Pobierz GrowGrid, podwyższona grządka (ZIP)">
+          <div class="kit-img"><img src="katalog-growgrid.webp" width="1200" height="670" loading="lazy" alt="Piętrowa drewniana grządka z ziołami w ogrodzie."></div>
+          <div class="kit-text"><h3>Podwyższona grządka</h3><span>GrowGrid / AKER Kits</span></div><span class="download" aria-hidden="true">↓</span>
+        </a>
+        <a class="kit" href="/katalog/gospodarstwo/paczki/egghaus-6b1ce110d.zip" download aria-label="Pobierz EggHaus, kurnik przestawny (ZIP)">
+          <div class="kit-img"><img src="katalog-egghaus.webp" width="1200" height="670" loading="lazy" alt="Drewniany kurnik z otwartym przęsłem i boczną skrzynką."></div>
+          <div class="kit-text"><h3>Kurnik przestawny</h3><span>EggHaus / AKER Kits</span></div><span class="download" aria-hidden="true">↓</span>
+        </a>
+        <a class="kit" href="/katalog/gospodarstwo/paczki/barcelona-warre-5e791dcdc.zip" download aria-label="Pobierz Barcelona Warré, ul korpusowy (ZIP)">
+          <div class="kit-img"><img src="katalog-warre.webp" width="1200" height="670" loading="lazy" alt="Ul z trzema drewnianymi korpusami i dwuspadowym daszkiem w sadzie."></div>
+          <div class="kit-text"><h3>Ul korpusowy</h3><span>Barcelona Warré / Open Source Beehives</span></div><span class="download" aria-hidden="true">↓</span>
+        </a></div>
+      <div class="library-links"><a class="inline-link" href="/katalog/gospodarstwo/index.html">Wszystkie projekty i licencje <i class="arrow" aria-hidden="true"></i></a><a class="inline-link" href="/katalog/meble-ar.html">Konfigurator mebli <i class="arrow" aria-hidden="true"></i></a></div>
+      <p class="credits">Wizualizacje opracowano na podstawie projektów i ilustracji AKER Kits oraz Open Source Beehives. Materiały źródłowe i ich adaptacje udostępniono na licencji <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.pl">CC BY-SA 4.0</a>.</p>
+    </div></section>
+  </main>
+
+  <dialog id="machine-detail" aria-labelledby="detail-title">
+    <header><h2 id="detail-title">Konstrukcja ramy</h2><form method="dialog"><button class="close" autofocus>Zamknij <span aria-hidden="true">×</span></button></form></header>
+    <div class="detail-viewport"><img src="robot-podstawa-80x30.webp?v=k909" width="2178" height="924" alt="Konstrukcja składanej maszyny."></div>
+    <p id="detail-caption">Koncepcja składanej ramy z większymi kołami. Podczas pracy rama ma być oparta na stopkach.</p>
+  </dialog>
+  <footer id="marka-bgml">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-family">
+          <a class="family-logo" href="https://bgml.ai/"><img src="marka/logo-bgml-flat-cut.png" width="1409" height="705" loading="lazy" alt="bgml.ai"></a>
+          <span>Wspólna marka Bogurobicy, Offgrit i parametric.re.</span>
+        </div>
+        <a href="#gora">Wróć na górę ↑</a>
+      </div>
+      <a class="footer-wordmark" href="kierunki/bogurobica-synthwave-plasko.html" aria-label="Powiększ logotyp Bogurobica"><img src="kierunki/bogurobica-synthwave-jasne.svg" width="1600" height="184" loading="lazy" alt="Bogurobica"></a>
+    </div>
+  </footer>
+</body>
+</html>

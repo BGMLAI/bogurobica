@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="184" viewBox="35 350 1600 184" role="img" aria-labelledby="name detail">
+  <title id="name">Bogurobica</title>
+  <desc id="detail">Dwa czerwone, ukośne pasy przed jasnym napisem Bogurobica. Pasy powtarzają kąt pochylenia liter.</desc>
+  <defs>
+    <path id="B" d="M118 360H248L265 385L248 425L227 442L237 456L218 502L184 525H51ZM144 396L133 425H204L211 420L217 403L213 396ZM118 456L106 487H178L185 482L193 462L188 456Z"/>
+    <path id="O" d="M315 360H418L435 385L388 501L353 525H251L231 499L278 387ZM321 399L312 405L279 479L284 485H349L356 480L386 405L381 399Z"/>
+    <path id="G" d="M484 360H615L587 400H489L479 406L448 479L454 485H518L525 480L534 457H489L503 423H589L557 502L523 525H419L399 500L446 387Z"/>
+    <path id="U" d="M626 360H670L618 478L623 485H683L691 478L737 360H780L724 501L690 525H589L569 500Z"/>
+    <path id="R" d="M791 360H915L932 385L908 446L880 466H854L890 525H838L798 447L767 525H724ZM817 396L804 430H871L879 424L886 403L882 396Z"/>
+    <path id="I" d="M1290 360H1334L1267 525H1221Z"/>
+    <path id="C" d="M1374 360H1500L1471 401H1379L1370 407L1338 479L1343 485H1440L1411 525H1310L1290 500L1336 387Z"/>
+    <path id="A" d="M1557 360H1606L1620 525H1572L1570 493H1492L1468 525H1419ZM1519 459H1570L1567 402Z"/>
+    <g id="nameplate" fill-rule="evenodd">
+      <use href="#B"/><use href="#O"/><use href="#G"/><use href="#U"/><use href="#R"/>
+      <use href="#O" x="665"/><use href="#B" x="1001"/><use href="#I"/><use href="#C"/><use href="#A"/>
+    </g>
+  </defs>
+  <path fill="#BB080B" d="M111 367h27L77 517H50z M156 367h54l-61 150H95z"/>
+  <use href="#nameplate" fill="#F0EDE8" transform="translate(145 39.2) scale(.91)"/>
+</svg>

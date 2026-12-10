@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bogurobica · Podgląd malowania</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/paleta.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/pokazy.css">
+  <script src="planner.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="demo-bar"><div class="demo-bar-inner">
+    <a class="demo-brand" href="/index.html" aria-label="Bogurobica — strona główna"><img src="/kierunki/bogurobica-synthwave-jasne.svg" width="1600" height="184" alt="Bogurobica"></a>
+    <a class="demo-home" href="/index.html">Strona robota</a>
+  </div></header>
+  <main class="workspace">
+    <div class="demo-head">
+      <h1 class="demo-title">Trasa malowania ściany</h1>
+      <p>Podaj wymiary ściany i okien. Na rysunku zobaczysz, gdzie głowica ma malować i którędy ominie przeszkodę. <a class="mode" href="/malowanie-na-zdjeciu/index.html">Zaznacz obszar na zdjęciu ↗</a></p>
+    </div>
+
+    <div class="layout">
+      <section class="card drawing" aria-labelledby="drawing-title">
+        <div class="drawing-head">
+          <h2 id="drawing-title">Pasy i przejazdy</h2>
+          <output id="summary" aria-live="polite"></output>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="surface" role="img" aria-label="Podgląd pasów malowania i miejsc do ominięcia"></canvas>
+        </div>
+        <div class="legend" aria-label="Legenda">
+          <span><i class="key work"></i>Malowanie</span>
+          <span><i class="key travel"></i>Przejazd po odsunięciu</span>
+          <span><i class="key obstacle"></i>Do ominięcia</span>
+        </div>
+        <div class="drawing-actions">
+          <button type="button" id="play" class="action">Odtwórz przejazd</button>
+          <button type="button" id="download" class="secondary">Pobierz plan JSON</button>
+        </div>
+      </section>
+
+      <form id="settings" class="card settings">
+        <h2>Ustawienia</h2>
+        <div class="field-grid">
+          <label>Szerokość, mm<input name="widthMm" type="number" value="1200" min="1" step="any" required></label>
+          <label>Wysokość, mm<input name="heightMm" type="number" value="800" min="1" step="any" required></label>
+          <label>Odstęp od brzegu, mm<input name="edgeMm" type="number" value="35" min="0" step="any" required></label>
+          <label>Szerokość pasa, mm<input name="toolWidthMm" type="number" value="100" min="1" step="any" required></label>
+          <label>Zakład pasów, %<input name="overlapPercent" type="number" value="25" min="0" max="99" step="any" required></label>
+          <label>Kąt aplikatora, °<input name="angleDeg" type="number" value="0" min="-90" max="90" step="any" required></label>
+        </div>
+        <p class="hint">Szerokość pasa podaj z próby przy wybranym kącie. Zero stopni oznacza ustawienie aplikatora prostopadle do powierzchni.</p>
+        <label>Kierunek pasów
+          <select name="sweep">
+            <option value="horizontal">Poziomy</option>
+            <option value="vertical">Pionowy</option>
+          </select>
+        </label>
+
+        <fieldset class="obstacles">
+          <legend>Obszary do ominięcia</legend>
+          <p class="hint" id="origin">Położenie w milimetrach od lewego górnego rogu.</p>
+          <div id="obstacle-list"></div>
+          <button type="button" class="secondary" id="add-obstacle">Dodaj obszar</button>
+        </fieldset>
+        <p id="message" role="status" aria-live="polite" hidden></p>
+        <button type="submit" class="action apply">Wyznacz pasy</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

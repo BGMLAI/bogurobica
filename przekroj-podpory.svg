@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Przekrój podłużnicy i wsuniętej w nią belki</title>
+  <desc id="desc">W tej samej skali: podłużnica wysokości 80 mm, szerokości 30 mm, ścianka 2 mm. Wewnątrz znajduje się wysuwka 70 na 20 mm o ściance 2 mm. Przestrzeń nominalna między nimi ma po 3 mm na stronę.</desc>
+  <rect width="640" height="360" fill="#efeeeb"/>
+  <!-- Three SVG units represent one millimetre in both profiles. -->
+  <g fill-rule="evenodd">
+    <path d="M124 80h90v240h-90z M130 86h78v228h-78z" fill="#222525"/>
+    <path d="M139 95h60v210h-60z M145 101h48v198h-48z" fill="#bb080b"/>
+  </g>
+  <g fill="none" stroke="#525454" stroke-width="1.5">
+    <path d="M124 69V43 M214 69V43 M124 52h90 M119 57l10-10 M209 57l10-10"/>
+    <path d="M113 80H74 M113 320H74 M83 80v240 M78 85l10-10 M78 325l10-10"/>
+    <path d="M211 108h22l27-22h34"/>
+    <path d="M196 184h34l30-18h34" stroke="#bb080b"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#232525">
+    <text x="169" y="37" text-anchor="middle" font-size="21">30 mm</text>
+    <text transform="translate(66 200) rotate(-90)" text-anchor="middle" font-size="21">80 mm</text>
+    <text x="308" y="93" font-size="24" font-weight="700">Podłużnica</text>
+    <text x="308" y="122" font-size="21">80 × 30 × 2 mm</text>
+    <text x="308" y="174" font-size="24" font-weight="700">Wysuwka</text>
+    <text x="308" y="203" font-size="21">70 × 20 × 2 mm</text>
+    <text x="308" y="267" font-size="18">Miejsce na ślizgi</text>
+    <text x="308" y="294" font-size="19">3 mm na stronę*</text>
+    <text x="308" y="328" font-size="14">*przy wymiarach nominalnych</text>
+  </g>
+</svg>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#E8E5DF">
+  <title>Bogurobica · Wyznacz pole malowania</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../paleta.css">
+  <link rel="stylesheet" href="widok.css">
+  <link rel="stylesheet" href="../pokazy.css">
+  <script src="malowanie.js" defer></script>
+</head>
+<body>
+  <header class="demo-bar"><div class="demo-bar-inner">
+    <a class="demo-brand" href="../index.html" aria-label="Bogurobica — strona główna"><img src="../kierunki/bogurobica-synthwave-jasne.svg" width="1600" height="184" alt="Bogurobica"></a>
+    <a class="demo-home" href="../index.html">Strona robota</a>
+  </div></header>
+  <main class="demo-page">
+    <div class="demo-head">
+      <h1 class="demo-title">Wyznacz pole malowania</h1>
+      <p>Wskaż granicę palcem na zdjęciu albo zobacz, jak wyznaczają ją cztery markery przyczepione do ściany.</p>
+    </div>
+    <fieldset class="mode-switch">
+      <legend>Sposób wyznaczenia pola</legend>
+      <label><input type="radio" name="mode" value="trace" checked><span>Obrys palcem</span></label>
+      <label><input type="radio" name="mode" value="markers"><span>Markery na ścianie</span></label>
+    </fieldset>
+    <div class="layout">
+      <section class="work" aria-labelledby="picture-title">
+        <div class="figure-title"><h2 id="picture-title">Pole pracy</h2><span id="photo-name"></span></div>
+        <svg id="stage" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" role="group" tabindex="0" aria-label="Pole rysowania na zdjęciu ściany" aria-describedby="keyboard-hint">
+          <title>Zdjęcie i zaznaczony obszar do malowania</title>
+          <defs>
+            <clipPath id="region-clip"><polygon id="clip-polygon"></polygon></clipPath>
+            <g id="wall-marker">
+              <rect width="1" height="1" fill="#fff"></rect>
+              <rect x=".08" y=".08" width=".84" height=".84" fill="#181818"></rect>
+              <path d="M.23 .23H.77V.77H.23Z" fill="#fff"></path>
+              <path d="M.23 .23H.5V.5H.23ZM.5 .5H.77V.77H.5Z" fill="#181818"></path>
+            </g>
+          </defs>
+          <image id="photo" width="1000" height="700"></image>
+          <polygon id="fill"></polygon>
+          <g clip-path="url(#region-clip)"><path id="lanes"></path><path id="progress"></path></g>
+          <polyline id="outline"></polyline>
+          <g id="markers" aria-hidden="true"></g>
+          <g id="vertices"></g>
+          <circle id="head" r="0"></circle>
+          <g id="cursor" visibility="hidden"><path d="M-12 0h24M0-12v24"></path></g>
+        </svg>
+        <p class="image-note" id="image-note">Podgląd na zdjęciu pokazuje kształt i kolejność pasów. Rzeczywista skala ściany i ustawienie maszyny wymagają kalibracji.</p>
+        <p id="photo-credit" class="credit">Zdjęcie przykładowe: <a href="https://www.pexels.com/photo/single-window-in-a-room-with-white-walls-8031903/" rel="noreferrer">Curtis Adams / Pexels</a>.</p>
+      </section>
+      <section class="controls" aria-label="Ustawienia demonstracji">
+        <div class="group">
+          <h2 id="method-heading">Obrys palcem</h2>
+          <p id="state" class="state" role="status" aria-live="polite">Wczytywanie zdjęcia…</p>
+          <div class="trace-control">
+          <button type="button" id="example" disabled>Wstaw przykładowe pole</button>
+          <div class="buttons">
+            <button type="button" id="undo" disabled>Cofnij punkt</button>
+            <button type="button" id="reset" disabled>Wyczyść</button>
+            <button type="button" id="close" class="primary" disabled>Zamknij obrys</button>
+          </div>
+          </div>
+          <p class="marker-explanation" hidden>Każdy znacznik leży na zewnątrz pola. Jego narożnik skierowany do środka wskazuje miejsce, w którym spotykają się dwie krawędzie obrysu.</p>
+        </div>
+        <div class="group">
+          <h2>Pasy malowania</h2>
+          <label for="direction">Kierunek pasów</label>
+          <select id="direction"><option value="horizontal">Poziomy</option><option value="vertical">Pionowy</option></select>
+          <button type="button" id="play" class="primary play" disabled>Odtwórz ruch</button>
+          <p class="hint">Ruchoma kropka pokazuje położenie głowicy. Pomiędzy pasami farba jest wyłączona.</p>
+        </div>
+        <div class="group trace-control">
+          <h2>Własne zdjęcie</h2>
+          <label class="file-label">Wczytaj zdjęcie ściany<input id="upload" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <p class="hint">JPG, PNG lub WebP. Zdjęcie pozostaje w Twojej przeglądarce.</p>
+          <button type="button" class="link-button" id="sample" hidden>Wróć do zdjęcia przykładowego</button>
+        </div>
+        <details class="trace-control"><summary>Obsługa klawiaturą</summary><p id="keyboard-hint">Przejdź klawiszem Tab na zdjęcie. Strzałki przesuwają celownik, a Shift ze strzałką pozwala go dokładniej ustawić. Enter dodaje punkt, Backspace go cofa. Przycisk „Zamknij obrys” kończy zaznaczanie.</p></details>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

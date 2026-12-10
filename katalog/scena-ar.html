@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Model w przestrzeni · Offgritt</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root { color-scheme:light; font:16px system-ui,sans-serif; background:#f6f4ed; color:#183b32 }
+    * { box-sizing:border-box } body { margin:0 } main { width:min(1120px,100%); padding:clamp(16px,4vw,42px); margin:auto }
+    a { color:#1b5b45 } h1 { font-size:clamp(27px,5vw,42px); line-height:1.08; margin:16px 0 }
+    .layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(230px,290px); gap:18px }
+    figure { margin:0 } #preview { display:block; background:#e7e8de; width:100%; height:clamp(280px,58vh,640px); touch-action:none; cursor:grab; border:1px solid #cad1c6; border-radius:12px }
+    #preview:active { cursor:grabbing } figcaption,.muted { color:#52635a; font-size:.9rem; line-height:1.45 }
+    figcaption { margin:8px 0 } aside { padding:17px; border:1px solid #cbd3c8; background:#fffef9; border-radius:12px; align-self:start }
+    fieldset { padding:0; margin:0; min-width:0; border:0 } label { display:block; margin:11px 0 4px; font-size:.94rem } input { width:100%; font:inherit; color:inherit }
+    input[type=number] { border:1px solid #92a398; background:white; border-radius:5px; padding:7px }
+    input[type=range] { accent-color:#286747 } button { border:1px solid #315f4c; border-radius:6px; padding:9px 12px; font:inherit; background:#fffef9; color:#234f3c; cursor:pointer }
+    button.primary { background:#255c44; color:white } button:disabled { opacity:.48; cursor:default }
+    .row { display:flex; gap:8px } .row>div { flex:1; min-width:0 } .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px }
+    #size { font-weight:650; line-height:1.5; margin:0 0 2px } #status { margin:10px 0 17px; line-height:1.45 } #mode { font-weight:600 }
+    #xr-panel { position:fixed; left:4%; right:4%; bottom:4%; max-width:550px; margin:auto; background:#f7f7edee; padding:12px 14px; border-radius:12px; color:#173f2e }
+    #xr-panel label { margin-top:5px } #xr-panel .actions { margin-top:7px } [hidden] { display:none!important }
+    #markerView { position:relative; width:100%; background:#13261f; border-radius:12px; overflow:hidden }
+    #markerView video { display:block; width:100%; height:auto } #markerView canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+    body:xr-overlay { background:transparent } body.immersive main { display:none }
+    @media (max-width:720px) { .layout { grid-template-columns:1fr } #preview { height:44vh; min-height:245px } }
+  </style>
+</head>
+<body>
+<main>
+  <a href="meble-ar.html" id="back">Wróć do konfiguratora mebli</a>
+  <h1 id="title">Model w przestrzeni</h1>
+  <p id="status" role="status">Czekam na model z generatora.</p>
+  <div class="layout">
+    <figure>
+      <canvas id="preview" aria-label="Podgląd trójwymiarowy aktualnego modelu" tabindex="0"></canvas>
+      <div id="markerView" hidden><video id="live" playsinline muted></video><canvas id="markerCanvas" aria-label="Model ustawiony względem wykrytego znacznika"></canvas></div>
+      <figcaption id="orbitHint"><span id="mode">Podgląd 3D</span> · Przeciągnij, aby obrócić widok. Kółko myszy lub klawisze + i − zmieniają zbliżenie. Strzałki obracają widok.</figcaption>
+      <figcaption id="markerHint" role="status" hidden></figcaption>
+    </figure>
+    <aside>
+      <p id="size">Wymiary pojawią się po wczytaniu modelu.</p>
+      <div class="muted" id="count"></div>
+      <fieldset id="controls" disabled>
+        <label for="factor">Skala produkcyjna (×)</label><input type="number" id="factor" value="1" step="any" inputmode="decimal">
+        <label for="turn">Obrót modelu <output id="angle">0°</output></label><input id="turn" type="range" min="-180" max="180" value="0">
+        <div class="row">
+          <div><label for="shiftX">Przesunięcie X (m)</label><input type="number" id="shiftX" value="0" step="any"></div>
+          <div><label for="shiftZ">Przesunięcie Z (m)</label><input type="number" id="shiftZ" value="0" step="any"></div>
+        </div>
+        <div class="actions"><button id="fit">Dopasuj widok</button><button class="primary" id="apply">Zastosuj skalę w generatorze</button></div>
+      </fieldset>
+      <div class="actions"><button id="startXR" disabled>Umieść na podłożu w AR</button><button id="startMarker" disabled>AR ze znacznikiem i kamerą</button><button id="stopMarker" hidden>Wyłącz kamerę</button></div>
+      <p id="xrInfo" class="muted" role="status">Sprawdzam obsługę wykrywania podłoża.</p>
+      <details id="markerHelp"><summary>Znacznik 90 mm</summary><p class="muted">Wydrukuj w skali 100%. Czarny kwadrat powinien mieć bok 90 mm. Połóż go płasko i pokaż kamerze wraz z białym marginesem.</p><a href="znacznik-ar.svg" target="_blank" rel="noopener">Otwórz znacznik do wydruku</a><label for="cameraFov">Poziomy kąt widzenia kamery (°)</label><input type="number" id="cameraFov" min="20" max="150" value="60" step="any"><p class="muted">Domyślny kąt 60° jest przybliżeniem. Jeśli znasz kąt swojego aparatu w bieżącej orientacji, wpisz go, aby poprawić perspektywę.</p></details>
+    </aside>
+  </div>
+</main>
+<section id="xr-panel" hidden>
+  <div id="xrStatus" role="status"></div>
+  <label for="xrTurn">Obrót modelu</label><input id="xrTurn" type="range" min="-180" max="180" value="0">
+  <label for="xrFactor">Skala (×)</label><input id="xrFactor" type="number" step="any" inputmode="decimal" value="1">
+  <div class="actions"><button id="placeAgain">Wskaż nowe miejsce</button><button id="endXR">Wróć do podglądu</button></div>
+</section>
+<script src="scena-ar-znacznik.js"></script>
+<script src="scena-ar.js"></script>
+</body>
+</html>

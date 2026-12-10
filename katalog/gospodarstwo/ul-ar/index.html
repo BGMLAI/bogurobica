@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barcelona Warré · ul 19 mm</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;font-family:Inter,"Segoe UI",sans-serif;color:#24392d;background:#f6f5ec}
+*{box-sizing:border-box}body{max-width:1080px;margin:auto;padding:clamp(16px,4vw,44px)}
+a{color:#245940;text-underline-offset:.16em}nav{display:flex;gap:1rem;flex-wrap:wrap}
+h1{font-size:clamp(2.3rem,6vw,4.4rem);letter-spacing:-.045em;line-height:1.04;margin:1.5rem 0 .35rem}
+h2{font-size:1.35rem;margin:0 0 1rem}.sub{margin:0 0 1.5rem;color:#526453;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(285px,.8fr);gap:clamp(1rem,4vw,3rem);align-items:start}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:12px;background:#ebece3}
+figcaption,small{font-size:.91rem;line-height:1.5;color:#4b5d50}
+.controls{padding:clamp(16px,3vw,26px);background:white;border:1px solid #dce2d4;border-radius:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.55rem .8rem;margin:0 0 1rem}dt{color:#55665a}dd{margin:0;font-weight:600}
+button{min-height:44px;padding:.7rem 1rem;border:1px solid #225a41;border-radius:8px;font:inherit;font-weight:650;color:#fff;background:#225a41;cursor:pointer}
+button:hover{background:#16422e}button.secondary{background:#f6faf6;color:#225a41}
+form{border-top:1px solid #dce2d4;margin:1.25rem 0 0;padding-top:1.25rem}
+label{display:block;font-weight:600;margin:.7rem 0 .35rem}input{width:100%;min-height:44px;padding:.55rem .7rem;border:1px solid #abb7af;border-radius:6px;font:inherit}
+form button{margin:1rem 0 .4rem}[role="status"]{margin:.55rem 0 0;color:#624323}details{margin-top:1.5rem;line-height:1.55}summary{cursor:pointer;font-weight:650}p{line-height:1.5}
+@media(max-width:700px){.grid{grid-template-columns:1fr}body{padding:16px}.controls{padding:16px}figure img{max-height:360px;object-fit:contain}}
+</style>
+<script src="../../fflate.js" defer></script>
+<script src="../../przekaz-cnc.js" defer></script>
+<script src="dane-19mm.js" defer></script>
+<script src="ul.js" defer></script>
+</head>
+<body>
+<nav><a href="../index.html">Projekty gospodarstwa</a><a href="/#projekty">← Bogurobica</a></nav>
+<main>
+<h1>Barcelona Warré</h1>
+<p class="sub">Ul z płyty 19 mm · Open Source Beehives · wersja 2.4</p>
+<div class="grid">
+<figure><img src="podglad.webp" width="760" height="570" alt="Widok przestrzennego modelu ula z daszkiem, piętrowymi korpusami i podstawą"><figcaption>Render oryginalnego modelu OBJ dla płyty 19 mm.</figcaption></figure>
+<div class="controls">
+<h2>Przymiarka ula</h2>
+<dl><dt>Szerokość</dt><dd>455,6 mm</dd><dt>Głębokość</dt><dd>480,0 mm</dd><dt>Wysokość</dt><dd>969,1 mm</dd></dl>
+<button id="preview" class="secondary" type="button">Przymierz ul w AR</button>
+<p><small>Przymiarka zaczyna się w skali 1:1. Powiększenie w AR zmienia wyłącznie podgląd. Na komputerze możesz obrócić model w 3D.</small></p>
+<form id="order">
+<h2>Zlecenie CNC · 1:1</h2>
+<label for="label">Nazwa partii</label><input id="label" name="label" maxlength="120" required value="Barcelona Warré 19 mm">
+<label for="quantity">Liczba kompletnych uli</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" value="1" required>
+<button type="submit">Przekaż do produkcji</button><br>
+<small>Dwa DXF i model STL ukosów. Ilość trafia do zlecenia dla pracowni. Płyta drewniana 19 mm, przezroczyste okna z pleksi 3 mm.</small>
+</form><p id="status" role="status"></p>
+</div>
+</div>
+<details><summary>Źródła, wymiary i przygotowanie obróbki</summary>
+<p>Wymiary przymiarki pochodzą z pełnego złożenia OBJ. Strona 8 podręcznika rodziny Barcelona Warré podaje 455 × 530 × 970 mm. Głębokość tego konkretnego modelu wynosi 480 mm. Do rozkroju służy geometria z rysunków wybranego wariantu 19 mm.</p>
+<p>Plik <em>Strategies</em> zawiera rozkrój drewna, <em>Window Cuts</em> kontury okien, a <em>3D Strategies</em> powierzchnie do wykonania ukosów. Operator przygotowuje ścieżki CAM, dobiera frez i sprawdza materiał oraz pasowanie. Wartości na warstwach „Pocket” oznaczają głębokości kieszeni.</p>
+<p>Autor projektu: Open Source Beehives. Licencja <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Wersja przymiarki zachowuje tę licencję. Siatka z OBJ została podzielona na trójkąty, skompresowana i przeliczona z milimetrów na metry. Pliki produkcyjne zachowują oryginalną zawartość.</p>
+<p><a href="../paczki/barcelona-warre-19mm-5e791dcdc.zip">Pełne archiwum lokalne z instrukcją PDF</a> · <a href="https://github.com/opensourcebeehives/Hive_BarcelonaWarre/tree/5e791dcdcd25880771352c0ac97248a58d4fcede/BCN%20Warre%20-%20v2.4%20-%2019mm">Wersja autorów w GitHub</a></p>
+</details>
+</main>
+</body>
+</html>
