@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bogurobica · Jak płytka trafia na ścianę</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Bogurobica · Jak kolejne płytki trafiają na ścianę</title><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="paleta.css">
 <style>
   :root { color-scheme:light; --ink:var(--carbon);--panel:var(--cararra);--accent:var(--milano);--accent-edge:var(--carbon);--paper:var(--chalk);--line:var(--slate); --drawing-edge:color-mix(in srgb,var(--carbon) 55%,var(--slate)); --drawing-mid:color-mix(in srgb,var(--slate) 70%,var(--carbon)); --drawing-caption:color-mix(in srgb,var(--carbon) 78%,var(--slate)); }
@@ -46,6 +46,14 @@
   button:focus-visible { outline:3px solid var(--ink);outline-offset:3px; } .note { margin:.75rem 0 0;color:var(--drawing-caption);font-size:.86rem; }
   @media(max-width:640px) { .views { grid-template-columns:1fr; gap:.45rem; } svg { height:clamp(178px,48vw,233px); } figcaption { padding:.28rem .52rem; } .legend{margin-bottom:.55rem;} }
   @media print { :root {color-scheme:light;--ink:var(--carbon);--paper:var(--cararra);} .note,.stage {color:var(--drawing-caption);} .actions,.modes {display:none;} .panel,figcaption {background:var(--cararra);color:var(--carbon);border-color:var(--drawing-mid);} figure,svg {-webkit-print-color-adjust:exact;print-color-adjust:exact;} }
+.series { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.15rem; margin:.8rem 0 1.1rem; }
+.series p { margin:0; font-variant-numeric:tabular-nums; } .series p b { color:var(--milano); }
+.series nav { display:flex; align-items:center; gap:.25rem; } .series nav span { margin-right:.25rem; }
+.series nav button { min-width:44px; padding:.3rem; } .series nav button[aria-current=true] { border-color:var(--carbon); box-shadow:inset 0 -3px var(--milano); }
+.feed-tile,.tile { fill:var(--chalk); stroke:var(--carbon); } .feed-tile {stroke-width:1;}
+.placement { fill:var(--carbon); font-size:14px; } .feed-label { font-size:11px; }
+.transport-rail { fill:var(--slate);stroke:var(--carbon);stroke-width:1; }
+.seek { display:flex; gap:.75rem; align-items:center; margin:.7rem 0 .1rem; } .seek input { min-width:4rem; flex:1; accent-color:var(--milano); }
 </style>
 <link rel="stylesheet" href="pokazy.css">
 <style>
@@ -106,15 +114,20 @@
 </div></header>
 <main class="demo-page cycle-view">
   <div class="demo-head">
-    <h1 class="demo-title">Jak płytka trafia na ścianę</h1>
-    <p class="intro">Podczas układania płytki rama stoi na stopach. Z przodu widać, jak wózek jedzie po poprzeczce, a z boku – jak narzędzia zbliżają się do ściany.</p>
+    <h1 class="demo-title">Jak kolejne płytki trafiają na ścianę</h1>
+    <p class="intro">Proponowany podajnik stoi na posadzce obok ramy. Płytki leżą na stosie licem do góry. Popychacz przesuwa górną sztukę na uchylną tackę, a przyssawka przejmuje ją po obrocie. Pokaz obejmuje trzy sąsiednie pola.</p>
   </div>
   <div class="modes" role="group" aria-label="Wybierz powierzchnię"><button type="button" id="wall-mode" aria-pressed="true">Ściana</button><button type="button" id="floor-mode" aria-pressed="false">Podłoga</button></div>
+  <div class="series">
+    <button class="primary" type="button" id="play" aria-pressed="false">Odtwórz serię</button>
+    <p>Na stojaku <b id="supply-count">3</b> · Ułożone <b id="laid-count">0</b> z 3</p>
+    <nav aria-label="Przejdź do płytki"><span>Płytka</span><button type="button" data-select-tile="0" aria-label="Pokaż pierwszą płytkę" aria-current="true">1</button><button type="button" data-select-tile="1" aria-label="Pokaż drugą płytkę">2</button><button type="button" data-select-tile="2" aria-label="Pokaż trzecią płytkę">3</button></nav>
+  </div>
   <div class="views" id="wall-views">
     <figure><figcaption><strong>Widok z przodu</strong><span>Patrzysz wprost na ścianę.</span></figcaption>
-      <svg viewBox="0 0 386 264" role="img" aria-labelledby="front-title front-desc">
+      <svg viewBox="-19 0 405 264" role="img" aria-labelledby="front-title front-desc">
         <title id="front-title">Maszyna na opuszczonych stopach, od strony pomieszczenia</title>
-        <desc id="front-desc">Dwa pionowe maszty na równoległych podporach niosą poprzeczkę z wózkiem. Po lewej na dole jest uchylna tacka z płytką. Pełne piasty kół są zwrócone do widza. Podczas pracy rama stoi na opuszczonych stopach.</desc>
+        <desc id="front-desc">Dwa pionowe maszty na równoległych podporach niosą poprzeczkę z wózkiem. Po lewej widać stos poziomych płytek na stojaku. Popychacz przenosi górną płytkę na tackę, a po jej pobraniu stolik unosi resztę stosu. Pełne piasty kół są zwrócone do widza. Podczas pracy rama stoi na opuszczonych stopach.</desc>
         <defs>
           <pattern id="wall-grid" width="56" height="48" patternUnits="userSpaceOnUse" x="30" y="12"><rect width="56" height="48" fill="var(--chalk)"/><path d="M56 0H0V48" fill="none" stroke="var(--slate)" stroke-width="1"/></pattern>
           <pattern id="ridges" width="5" height="4" patternUnits="userSpaceOnUse"><rect width="5" height="4" fill="var(--drawing-edge)"/><path d="M1 0v4" stroke="var(--chalk)" stroke-width="1.5"/></pattern>
@@ -129,8 +142,8 @@
           <g id="front-tile"><rect x="-24" y="-20" width="48" height="40" rx="1" class="tile"/><path d="M-20 15l12-10m-9 12l8-6" class="glaze"/></g>
         </defs>
         <rect x="22" y="8" width="338" height="238" fill="url(#wall-grid)"/>
-        <path class="floor" d="M4 248h378"/>
-        <rect class="target" x="250" y="51" width="48" height="40" rx="1"/>
+        <path class="floor" d="M-15 248h397"/>
+        <g id="wall-board"></g>
         <rect id="bed-front" x="250" y="51" width="48" height="0" fill="url(#ridges)"/>
         <g aria-hidden="true">
           <path d="M66 21h6v192h-6zM321 21h6v192h-6z" class="metal"/>
@@ -146,6 +159,18 @@
           <path d="M169 185h30l-5 15h-20z M179 200h11v8h-11z" class="spreader"/>
           <path d="M190 201h10v6h-10z" class="metal"/>
         </g>
+        <g aria-hidden="true">
+          <path class="stand" d="M-7 196h5v51h-5zm47 0h5v51h-5zm-49 48h11v4h-11zm46 0h11v4H37z"/>
+          <path class="transport-rail" d="M-10 192h59v6h-59zM44 170h54v3H44z"/>
+          <g id="wall-stock"></g>
+          <rect id="elevator-deck" x="-7" y="180" width="54" height="4" class="metal"/>
+          <path id="elevator-scissors" class="guide"/>
+          <path d="M44 171v14h3v-14z" class="stand"/>
+          <path class="leader" d="M11 156l7 7"/><text class="feed-label" x="-10" y="151">Stos</text>
+          <path id="feed-arrow" d="M37 154h47m-6 -4 7 4-7 4" fill="none" stroke="var(--milano)" stroke-width="1.7" stroke-linejoin="round"/>
+          <text class="feed-label" x="113" y="188">Tacka</text>
+          <g id="pusher"><path d="M-6 164h4v5h-4z" fill="var(--milano)" stroke="var(--carbon)" stroke-width=".8"/></g>
+        </g>
         <g id="tile-front" transform="translate(124 167.5) scale(1 .125)"><use href="#front-tile"/></g>
         <g id="cross-front" transform="translate(0 51)">
           <rect x="61" y="-10" width="16" height="20" rx="2" class="metal"/><rect x="316" y="-10" width="16" height="20" rx="2" class="metal"/>
@@ -160,7 +185,7 @@
         <g aria-hidden="true"><text x="33" y="260">Stopa</text><path d="M98 254l-15-16" class="leader"/><text x="100" y="260">Koło</text></g>
       </svg>
     </figure>
-    <figure><figcaption><strong>Widok z boku</strong><span>Ściana jest po prawej.</span></figcaption>
+    <figure><figcaption><strong>Widok z boku</strong><span>Przekrój przez tackę i ścianę.</span></figcaption>
       <svg viewBox="0 0 300 264" role="img" aria-labelledby="side-title side-desc">
         <title id="side-title">Dosuw przyssawki do pionowej płytki</title>
         <desc id="side-desc">Zastrzał łączy maszt z podstawą. Widoczne od strony bieżników koła wiszą nad podłogą, a stopy podpierają ramę. Z boku widać obrót tacki i osobny dosuw każdego narzędzia.</desc>
@@ -214,19 +239,20 @@
     <figure><figcaption><strong>Widok z góry</strong><span>Dwie osie wybierają pole podłogi.</span></figcaption>
       <svg viewBox="0 0 386 264" role="img" aria-labelledby="plan-title plan-desc">
         <title id="plan-title">Rama nad podłogą, widok z góry</title>
-        <desc id="plan-desc">Poprzeczka jeździ po dwóch równoległych prowadnicach. Wózek jeździ w poprzek. Podpórka z płytką znajduje się z przodu, po lewej.</desc>
+        <desc id="plan-desc">Poprzeczka jeździ po dwóch równoległych prowadnicach. Wózek jeździ w poprzek. Na osobnym stojaku w zasięgu wózka leży stos płytek, licem do góry. Przyssawka podejmuje kolejne sztuki z wierzchu.</desc>
         <defs>
           <pattern id="floor-grid" width="57" height="46" patternUnits="userSpaceOnUse"><rect width="57" height="46" fill="var(--chalk)"/><path d="M57 0H0V46" fill="none" stroke="var(--slate)" stroke-width="1"/></pattern>
           <pattern id="floor-ridges" width="5" height="4" patternUnits="userSpaceOnUse"><rect width="5" height="4" fill="var(--drawing-edge)"/><path d="M1 0v4" stroke="var(--chalk)" stroke-width="1.5"/></pattern>
         </defs>
         <rect x="17" y="12" width="350" height="235" fill="url(#floor-grid)"/>
-        <rect class="target" x="250" y="51" width="48" height="40" rx="1"/><rect id="floor-bed" x="250" y="51" width="48" height="0" fill="url(#floor-ridges)"/>
+        <g id="floor-board"></g><rect id="floor-bed" x="250" y="51" width="48" height="0" fill="url(#floor-ridges)"/>
         <g aria-hidden="true">
           <path class="metal" d="M52 24h9v209h-9zm273 0h9v209h-9z"/><path d="M56.5 31v193m273-193v193" class="rail"/>
           <path class="beam" d="M51 23h282v5H51zm0 204h282v5H51z"/>
           <path d="M41 20h15v9H41zm288 0h15v9h-15zM41 225h15v9H41zm288 0h15v9h-15z" class="metal"/>
           <rect x="94" y="129" width="60" height="49" rx="2" class="stand"/><rect x="98" y="133" width="52" height="41" rx="1" fill="var(--drawing-mid)"/>
-          <path d="M99 181l-13 12H75" class="leader"/><text x="69" y="206">Podpórka</text>
+          <rect id="floor-next-plan" x="100" y="130" width="48" height="40" class="feed-tile"/>
+          <path d="M99 181l-13 12H75" class="leader"/><text x="69" y="206">Stojak z płytkami</text>
         </g>
         <g id="floor-tile-plan" transform="translate(124 150)"><rect x="-24" y="-20" width="48" height="40" rx="1" class="tile"/><path d="M-20 15l12-10m-9 12l8-6" class="glaze"/></g>
         <g id="floor-bridge" transform="translate(0 51)">
@@ -242,16 +268,17 @@
     </figure>
     <figure><figcaption><strong>Widok z boku</strong><span>Przyssawka pracuje od góry.</span></figcaption>
       <svg viewBox="0 0 370 264" role="img" aria-labelledby="floor-side-title floor-side-desc">
-        <title id="floor-side-title">Podniesienie płytki z podpórki i opuszczenie na klej</title>
-        <desc id="floor-side-desc">Pozioma belka opiera się na podporach po bokach pola. Przyssawka chwyta płytkę od góry i przenosi ją nad podłogą.</desc>
+        <title id="floor-side-title">Pobranie górnej płytki ze stosu i opuszczenie na klej</title>
+        <desc id="floor-side-desc">Pozioma belka opiera się na podporach po bokach pola. Po każdym pobraniu górna płytka leży niżej. Przyssawka schodzi do jej lica i przenosi płytkę nad przygotowane pole.</desc>
         <defs><pattern id="base-fill" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="var(--slate)"/><path d="M0 8l8-8" stroke="var(--drawing-mid)"/></pattern></defs>
         <rect x="12" y="216" width="346" height="19" fill="url(#base-fill)" stroke="var(--drawing-edge)"/><text x="251" y="251">Podłoga</text>
-        <rect x="250" y="212" width="48" height="4" class="target"/><rect id="floor-bed-side" x="250" y="212" width="48" height="4" fill="url(#floor-ridges)" opacity="0"/>
+        <g id="floor-side-board"></g><rect id="floor-bed-side" x="250" y="212" width="48" height="4" fill="url(#floor-ridges)" opacity="0"/>
         <path class="metal" d="M43 69h8v140h-8zm284 0h8v140h-8z"/><path class="beam" d="M33 209h29v7H33zm284 0h29v7h-29z"/>
         <path class="beam" d="M49 103l28-28h8l-36 37zm279 0l-28-28h-8l36 37z"/>
         <rect x="44" y="66" width="290" height="11" class="beam"/><path d="M49 70h280" class="rail"/>
         <path class="stand" d="M95 175h58v6H95zm3 6h4v34h-4zm48 0h4v34h-4z"/>
-        <path class="leader" d="M95 182l-18 10H66"/><text x="60" y="204">Podpórka</text>
+        <g id="floor-stock"></g>
+        <path class="leader" d="M97 176l-20 15H66"/><text x="60" y="204">Stos</text>
         <path class="spreader" d="M15 176h23l-4 14H20zm8 14h8v20h-8z"/><path class="metal" d="M30 202h10v7H30z"/>
         <path id="floor-hose" d="M40 204C90 204 91 45 150 40S222 84 268 187" stroke="var(--drawing-edge)" stroke-width="2.4" fill="none" stroke-linecap="round"/>
         <g id="floor-tile-side" transform="translate(124 170)"><rect x="-24" y="0" width="48" height="5" class="tile"/></g>
@@ -270,16 +297,19 @@
   </div>
   <div class="legend"><span><i class="dot" style="background:var(--slate);border-color:var(--carbon)"></i>Listwa klejowa</span><span><i class="dot mortarkey"></i>Bruzdy kleju</span><span><i class="dot tilekey"></i>Płytka</span><span><i class="dot cupkey"></i>Przyssawka</span><span><i class="dot targetkey"></i><span id="target-label">Miejsce na ścianie</span></span></div>
   <section class="panel" aria-labelledby="step-title">
-    <div aria-live="polite" aria-atomic="true"><p class="stage" id="number">Krok 1 z 11</p><h2 id="step-title">Płytka czeka na płaskiej tacce</h2><p id="step-body">Na tacce leży jedna płytka, licem do góry. Na wózku są stale listwa klejowa i przyssawka.</p></div>
-    <div class="actions"><button type="button" id="previous" disabled>Wstecz</button><button type="button" id="next" class="primary">Dalej</button><button type="button" id="play">Odtwórz cykl</button></div>
+    <div aria-live="polite" aria-atomic="true"><p class="stage" id="number">Płytka 1 z 3</p><h2 id="step-title">Trzy płytki na stojaku</h2><p id="step-body">Zapas stoi na posadzce obok ramy. Podajnik wybiera po jednej płytce ze stosu.</p></div>
+    <div class="actions"><button type="button" id="previous" disabled>Wstecz</button><button type="button" id="next" class="primary">Dalej</button></div>
   </section>
-  <p class="note">Po zakończeniu pola maszyna ma cofnąć narzędzia i unieść stopy. Dwa z czterech kół mają napędzać ramę wzdłuż ściany. Na następnym stanowisku stopki ponownie przejmują ciężar. <a href="index.html#podwozie">Zobacz przejazd, podparcie i transport złożonej maszyny.</a></p>
+  <label class="seek" for="seek">Przebieg serii <input type="range" id="seek" min="0" max="36" step="1" value="0"></label>
+  <p class="note">To koncepcja podajnika do sprawdzenia na prototypie. Po wyczerpaniu stosu osoba na miejscu dokłada nową partię. Po zakończeniu pola maszyna ma cofnąć narzędzia i unieść stopy. Dwa z czterech kół mają napędzać ramę wzdłuż ściany. Na następnym stanowisku stopki ponownie przejmują ciężar. <a href="index.html#podwozie">Zobacz przejazd, podparcie i transport złożonej maszyny.</a></p>
 </main>
 <script>
 (() => {
   const wallSteps = [
-    ["Płytka czeka na płaskiej tacce", "Na tacce leży jedna płytka, licem do góry. Na wózku są stale dwie końcówki z osobnymi krótkimi wysuwami. Zębata listwa podaje i rozczesuje klej, a okrągła przyssawka przenosi płytki."],
-    ["Listwa rozczesuje klej", "Listwa zbliża się do ściany, podaje zaprawę i rozczesuje ją w równoległe bruzdy. Przyssawka pozostaje cofnięta. Pokaz śledzi jedną płytkę; przejazdy klejowe mogą objąć większy fragment powierzchni."],
+    ["Stos obok ramy", "Płytki leżą poziomo, licem do góry. Podnośnik ustawia górną sztukę na wysokości pustej tacki."],
+    ["Górna płytka wjeżdża na tackę", "Popychacz naciska boczną krawędź górnej płytki. Przesuwa ją po prowadnicy na poziomą tackę. Ogranicznik przytrzymuje niższe płytki."],
+    ["Stolik podnosi resztę stosu", "Popychacz wraca na początek. Jeśli na stojaku została płytka, stolik podnosi ją na wysokość podania. Wózek dojeżdża do miejsca klejenia."],
+    ["Listwa rozczesuje klej", "Listwa zbliża się do ściany, podaje zaprawę i rozczesuje ją w równoległe bruzdy. Przyssawka pozostaje cofnięta. W tym pokazie osobny przejazd przygotowuje miejsce pod każdą płytkę."],
     ["Wózek wraca do tacki", "Listwa kończy przejazd i cofa się. Obie końcówki jadą razem przed tackę. Płytka nadal leży płasko."],
     ["Tacka przechyla płytkę", "Dopiero przed chwytem tacka obraca się o ćwierć obrotu. Niski próg podpiera dolną krawędź płytki. Pod koniec obrotu lico jest zwrócone do przyssawki."],
     ["Przyssawka chwyta płytkę", "Przyssawka wysuwa się do lica płytki i chwyta ją podciśnieniem. Obok niej listwa klejowa pozostaje cofnięta."],
@@ -295,7 +325,7 @@
   const start = pose(124,150,178,124,150,195,false);
   const gluePose = (x,y,z) => pose(x,y,z,124,150,195,false);
   const path = [
-    [0,gluePose(306,63,230)],[.18,gluePose(306,63,245)],[1,gluePose(306,103,245)],
+    [-2,start],[-1,start],[0,gluePose(306,63,230)],[.18,gluePose(306,63,245)],[1,gluePose(306,103,245)],
     [1.24,gluePose(306,103,178)],[1.68,gluePose(124,103,178)],[2,start],[3,start],
     [3.88,pose(124,150,195,124,150,195,false)],[4,pose(124,150,195,124,150,195,true)],
     [4.42,pose(124,136,195,124,136,195,true)],[4.75,pose(124,136,178,124,136,178,true)],
@@ -306,12 +336,14 @@
   ];
   const $ = id => document.getElementById(id);
   const floorSteps = [
-    ["Płytka czeka licem do góry", "Jedna płytka leży na poziomej podpórce. Nad podłogą na jednym wózku pracują listwa klejowa i przyssawka. Każda ma własny krótki wysuw."],
+    ["Stos w zasięgu wózka", "Poziomy zapas stoi na posadzce w zasięgu prowadnic. Przyssawka może pobierać kolejne płytki od góry."],
+    ["Górna płytka czeka na chwyt", "Płytki leżą licem do góry na nieruchomym stojaku. Z boku widać krawędzie poszczególnych sztuk."],
+    ["Wózek wybiera kolejne pole", "Wózek prowadzi listwę do krawędzi wyznaczonego pola. Zapas pozostaje na stojaku."],
     ["Listwa rozczesuje klej", "Wysuwa się listwa. Wylot podaje zaprawę, a zęby rozczesują ją wzdłuż pola. Przyssawka pozostaje cofnięta. Klej można rozprowadzić na powierzchni przeznaczonej na kolejne płytki."],
     ["Obie końcówki wracają do podpórki", "Listwa odsuwa się od zaprawy. Wózek wiezie obie zamocowane końcówki w stronę płytki."],
     ["Przyssawka nad środkiem płytki", "Wózek ustawia przyssawkę nad płytką. Płytka od początku leży licem do góry i zachowuje poziom."],
     ["Chwyt od góry", "Wysuw opuszcza przyssawkę na lico płytki. Podciśnienie ma utrzymać płytkę w poziomie."],
-    ["Podniesienie płytki", "Przyssawka unosi płytkę pionowo. Listwa jedzie z nią w położeniu cofniętym. W widoku z boku widać prześwit między płytką a podpórką."],
+    ["Podniesienie płytki", "Przyssawka unosi górną płytkę. Po jej zabraniu lico następnej sztuki jest niżej o grubość jednej płytki."],
     ["Przejazd wzdłuż pola", "Poprzeczka przesuwa się wzdłuż dwóch bocznych prowadnic. Płytka cały czas wisi nad podłożem."],
     ["Przejazd w poprzek", "Wózek przesuwa się po poprzeczce, aż płytka znajdzie się dokładnie nad polem z klejem."],
     ["Opuszczenie na klej", "Obie osie w płaszczyźnie podłogi stoją. Wysuw opuszcza płytkę i dociska ją do przygotowanej zaprawy."],
@@ -321,7 +353,7 @@
   const floorPose=(x,y,z,tx=124,ty=150,tz=170,held=false)=>pose(x,y,z,tx,ty,tz,held);
   const floorStart=floorPose(124,150,129);
   const floorPath=[
-    [0,floorPose(306,51,195)],[.18,floorPose(306,51,214)],[1,floorPose(306,91,214)],
+    [-2,floorStart],[-1,floorStart],[0,floorPose(306,51,195)],[.18,floorPose(306,51,214)],[1,floorPose(306,91,214)],
     [1.22,floorPose(306,91,129)],[1.56,floorPose(139,91,129)],[2,floorPose(139,150,129)],[3,floorStart],
     [3.82,floorPose(124,150,170)],[4,floorPose(124,150,170,124,150,170,true)],
     [5,floorPose(124,150,129,124,150,129,true)],[6,floorPose(124,71,129,124,71,129,true)],
@@ -330,7 +362,7 @@
     [9.5,floorPose(124,71,129,274,71,207)],[10,floorPose(124,150,129,274,71,207)]
   ];
   const heading=document.querySelector("h1"), introduction=document.querySelector(".intro"), note=document.querySelector(".note");
-  const wallCopy={heading:heading.textContent,intro:introduction.textContent,note:note.textContent};
+  const wallCopy={heading:heading.textContent,intro:introduction.textContent,note:note.innerHTML};
   let floor=false, steps=wallSteps;
   const place=(id,x,y)=>$(id).setAttribute("transform","translate("+x+" "+y+")");
   const attr=(id,name,value)=>$(id).setAttribute(name,value);
@@ -338,15 +370,77 @@
     const n=Math.max(0,Math.min(1,(t-from)/(to-from)));
     return n*n*(3-2*n);
   }
-  function draw(t) {
+  const tileCount=3, fieldPitch=50, cycleLength=wallSteps.length-1, end=tileCount*cycleLength;
+  const tileButtons=[...document.querySelectorAll("[data-select-tile]")];
+  const seek=$("seek");
+  seek.max=end;
+  function seriesPosition(position) {
+    const index=Math.min(tileCount-1,Math.floor(position/cycleLength));
+    return {index, local:position-index*cycleLength};
+  }
+  function svgNode(tag, attrs, parent) {
+    const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    parent.append(node); return node;
+  }
+  const boards=["wall-board","floor-board","floor-side-board"].map(id=>{
+    const board=$(id), side=id==="floor-side-board";
+    return Array.from({length:tileCount},(_,i)=>{
+      const x=250-i*fieldPitch;
+      svgNode("rect",{x,y:side?212:51,width:48,height:side?4:40,class:"target"},board);
+      const group=svgNode("g",{"data-placed":i+1,visibility:"hidden"},board);
+      svgNode("rect",{x,y:side?207:51,width:48,height:side?5:40,rx:1,class:"tile"},group);
+      if(!side) svgNode("text",{x:x+24,y:76,"text-anchor":"middle",class:"placement"},group).textContent=i+1;
+      return group;
+    });
+  });
+  const stackRows=["wall-stock","floor-stock"].map(id=>Array.from({length:tileCount-1},()=>
+    svgNode("rect",{x:id==="wall-stock"?-5:100,width:48,height:5,class:"feed-tile"},$(id))
+  ));
+  function draw(position) {
+    const {index,local}=seriesPosition(position);
+    const t=local-2, offset=-index*fieldPitch, lowerTiles=tileCount-index-1;
+    const leftStack=floor ? t>4 : local>.18;
+    const released=t>=8.2;
+    attr("bed-front","visibility",released?"hidden":"visible");
+    attr("floor-bed","visibility",released?"hidden":"visible");
+    const supply=tileCount-index-Number(leftStack), laid=index+Number(released);
+    $("supply-count").textContent=supply; $("laid-count").textContent=laid;
+    seek.value=Math.round(position);
+    seek.setAttribute("aria-valuetext","Płytka "+(index+1)+" z "+tileCount+", na stojaku "+supply+", ułożone "+laid);
+    for(const [i,button] of tileButtons.entries())button.setAttribute("aria-current",String(i===index));
+    for(const board of boards)board.forEach((group,i)=>group.setAttribute("visibility",i<index || (i===index && released)?"visible":"hidden"));
+    const feed=ramp(local,.18,1);
+    attr("feed-arrow","visibility",local<=1?"visible":"hidden");
+    const rise=5*ramp(local,1.8,2);
+    for(let i=0;i<tileCount-1;i++){
+      const visible=i<lowerTiles?"visible":"hidden";
+      const wallRow=stackRows[0][i], floorRow=stackRows[1][i];
+      wallRow.setAttribute("visibility",visible);wallRow.setAttribute("y",170+i*5-rise);
+      floorRow.setAttribute("visibility",visible);floorRow.setAttribute("y",175-(i+1)*5);
+    }
+    const deckY=170+lowerTiles*5-(lowerTiles?rise:0);
+    attr("elevator-deck","y",deckY);
+    attr("elevator-scissors","d","M-3 192L40 "+(deckY+4)+" M40 192L-3 "+(deckY+4));
+    place("pusher",105*(feed-ramp(local,1.05,1.78)),0);
+    attr("floor-next-plan","visibility",lowerTiles?"visible":"hidden");
+    const bedX=250+offset;
+    for(const id of ["bed-front","floor-bed","floor-bed-side"])attr(id,"x",bedX);
+
     const activePath=floor ? floorPath : path;
     let b = activePath.findIndex(key => key[0]>=t); if (b<0) b=activePath.length-1;
     const [ts,a] = activePath[Math.max(0,b-1)], [te,e] = activePath[b];
     const ratio = te>ts ? Math.max(0, Math.min(1,(t-ts)/(te-ts))) : 1;
     const s = ratio*ratio*(3-2*ratio);
-    const get = name => a[name]+(e[name]-a[name])*s;
+    function coordinate(key, name) {
+      let v=key[name];
+      if((name==="x"||name==="tx") && (v===274||v===306)) v+=offset;
+      if(floor && (name==="z"||name==="tz") && v===170) v-=lowerTiles*5;
+      return v;
+    }
+    const get=name=>coordinate(a,name)+(coordinate(e,name)-coordinate(a,name))*s;
     const x=get("x"), y=get("y"), z=get("z");
-    const tx=get("tx"), ty=get("ty"), tz=get("tz");
+    const tx=get("tx")-(floor?0:105*(1-feed)), ty=get("ty"), tz=get("tz");
     const held=ratio>=1 ? e.held : a.held;
     const glueStroke=ramp(t,0,.18)*(1-ramp(t,1,1.24));
     const cupStroke=ramp(t,3,3.8)*(1-ramp(t,8.2,8.6));
@@ -363,6 +457,8 @@
       for(const [id,tip] of [["floor-glue-stroke",glueTip],["floor-vac-stroke",cupTip]]) {
         attr(id,"y",headBase+3); attr(id,"height",tip-headBase-4);
       }
+      attr("floor-tile-plan","visibility",released?"hidden":"visible");
+      attr("floor-tile-side","visibility",released?"hidden":"visible");
       place("floor-tile-plan",tx,ty); place("floor-tile-side",tx,tz);
       $("floor-vac-face").classList.toggle("attached",held); $("floor-vac-side").classList.toggle("attached",held);
       attr("floor-bed","height",covered); attr("floor-bed-side","opacity",Math.min(1,covered/2));
@@ -374,6 +470,8 @@
     const trayAngle=liftAngle*(1-ramp(t,4.76,5.25));
     const projectedHeight=(angle,length,thickness)=>length*Math.sin(angle*Math.PI/180)+thickness*Math.cos(angle*Math.PI/180);
     const tileHeight=projectedHeight(liftAngle,40,5), trayHeight=projectedHeight(trayAngle,41,4);
+    attr("tile-front","visibility",released?"hidden":"visible");
+    attr("tile-side","opacity",ramp(local,.55,.92));
     attr("tray-side","transform","translate(200 170) rotate("+(-trayAngle)+")");
     attr("tray-front","y",170-41*Math.sin(trayAngle*Math.PI/180)); attr("tray-front","height",trayHeight);
     attr("tile-side","transform","translate("+(tz+5)+" "+(ty+20)+") rotate("+(-liftAngle)+")");
@@ -392,45 +490,51 @@
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
   let step=0, time=0, animation=0, timer=0, playing=false;
   function updateReadout() {
-    $("number").textContent="Krok "+(step+1)+" z "+steps.length;
-    $("step-title").textContent=steps[step][0]; $("step-body").textContent=steps[step][1];
+    const {index,local}=seriesPosition(step);
+    const finished=step===end, text=steps[Math.round(local)];
+    $("number").textContent="Płytka "+(index+1)+" z "+tileCount+" · etap "+(Math.round(local)+1)+" z "+steps.length;
+    $("step-title").textContent=finished?"Seria ułożona":text[0];
+    $("step-body").textContent=finished?"Trzy płytki są na miejscu. Stojak jest pusty. Kolejną partię układa na nim osoba na miejscu, licem do góry.":text[1];
     previous.disabled=step===0;
-    next.textContent=step===steps.length-1 ? "Od początku" : "Dalej";
-    play.textContent=playing ? "Zatrzymaj" : "Odtwórz cykl";
+    next.textContent=step===end ? "Powtórz pokaz" : "Dalej";
+    play.textContent=playing ? "Zatrzymaj" : "Odtwórz serię";
     play.setAttribute("aria-pressed",String(playing));
   }
   function stop() { playing=false; clearTimeout(timer); updateReadout(); }
   function advance(target,reset=false) {
     cancelAnimationFrame(animation); clearTimeout(timer);
     const initial=time; step=target; updateReadout();
-    const duration=(reset||reduced.matches) ? 0 : 1050*Math.min(1.65,Math.abs(target-initial));
+    const duration=(reset||reduced.matches) ? 0 : 650*Math.min(1.65,Math.abs(target-initial));
     const began=performance.now();
     function tick(now) {
       const progress=duration ? Math.min(1,(now-began)/duration) : 1;
       time=initial+(target-initial)*progress; draw(time);
       if (progress<1) { animation=requestAnimationFrame(tick); return; }
-      if (playing && step<steps.length-1) timer=setTimeout(()=>advance(step+1),1850);
+      if (playing && step<end) timer=setTimeout(()=>advance(step+1),480);
       else if(playing) stop();
     }
     tick(began);
   }
   previous.addEventListener("click",()=>{ stop(); advance(Math.max(0,step-1)); });
-  next.addEventListener("click",()=>{ stop(); step===steps.length-1 ? advance(0,true) : advance(step+1); });
+  next.addEventListener("click",()=>{ stop(); step===end ? advance(0,true) : advance(step+1); });
   play.addEventListener("click",()=>{
     if(playing) { stop(); cancelAnimationFrame(animation); return; }
     playing=true;
-    if(step===steps.length-1) advance(0,true);
+    if(step===end) advance(0,true);
     else if(Math.abs(time-step)>.001) advance(step);
     else advance(step+1);
   });
+  seek.addEventListener("input",()=>{const target=Number(seek.value);stop();advance(target,true);});
+  tileButtons.forEach((button,index)=>button.addEventListener("click",()=>{stop();advance(index*cycleLength,true);}));
   function chooseMode(isFloor) {
     cancelAnimationFrame(animation); clearTimeout(timer);
     playing=false; step=0; time=0; floor=isFloor; steps=floor ? floorSteps : wallSteps;
     $("wall-mode").setAttribute("aria-pressed",String(!floor)); $("floor-mode").setAttribute("aria-pressed",String(floor));
     $("wall-views").hidden=floor; $("floor-views").hidden=!floor;
-    heading.textContent=floor ? "Jak płytka trafia na podłogę" : wallCopy.heading;
-    introduction.textContent=floor ? "W widoku z góry belka i wózek wybierają miejsce. Z boku widać, jak przyssawka podnosi poziomą płytkę z podpórki i opuszcza ją na klej." : wallCopy.intro;
-    note.textContent=floor ? "W tej propozycji rama opiera się po bokach pola, ponad podłogą. Płytka pozostaje pozioma. Listwa klejowa i przyssawka są stale zamocowane do wózka. Sposób ustawienia i mocowania ramy, nośność oraz jakość osadzenia płytki wymagają sprawdzenia." : wallCopy.note;
+    heading.textContent=floor ? "Jak kolejne płytki trafiają na podłogę" : wallCopy.heading;
+    introduction.textContent=floor ? "Przy układaniu na podłodze przyssawka bierze kolejno górne płytki wprost z poziomego stosu. Z boku widać, jak po każdej wraca niżej. W widoku z góry kolejne sztuki zajmują sąsiednie pola." : wallCopy.intro;
+    if(floor) note.textContent="To koncepcja do sprawdzenia na prototypie. Osoba na miejscu ustawia stojak w zasięgu wózka i uzupełnia go po zakończeniu partii. Płytki leżą licem do góry przez cały cykl.";
+    else note.innerHTML=wallCopy.note;
     $("target-label").textContent=floor ? "Miejsce na podłodze" : "Miejsce na ścianie";
     document.title="Bogurobica · "+heading.textContent;
     draw(0); updateReadout();
